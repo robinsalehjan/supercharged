@@ -59,7 +59,7 @@ The repository deliberately keeps inventory in machine-readable sources:
 | asdf runtimes | `dot_files/.tool-versions` |
 | Exact-pinned agent tools and compatibility floors | `agent_config/managed_tools.json` |
 | Shared skills CLI catalog | `agent_config/installed_skills.json` |
-| Claude native plugins | `claude_config/*.json` |
+| Claude native plugins (none installed by default) | `claude_config/*.json` |
 | MCP servers and profiles | `.mcp.json`, `claude_config/mcp_servers.json` and `codex_config/*.toml` |
 
 Use `npm run help` for reconciliation commands, `npm run check:agent-tooling` for the composed agent inventory, and `npm run audit:agents -- --repo-only` for deterministic tracked-configuration validation.

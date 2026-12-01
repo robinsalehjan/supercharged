@@ -298,27 +298,19 @@ EOF
   [ "$status" -eq 0 ]
 }
 
-@test "tracked Claude configuration includes language-server fallback plugins" {
+@test "tracked Claude configuration keeps the official marketplace with no default plugins" {
   settings="$PROJECT_ROOT/claude_config/settings.json"
   plugins="$PROJECT_ROOT/claude_config/installed_plugins.json"
   marketplaces="$PROJECT_ROOT/claude_config/known_marketplaces.json"
 
   run jq -e '
-    (.enabledPlugins | keys | sort) == [
-      "pyright-lsp@claude-plugins-official",
-      "swift-lsp@claude-plugins-official",
-      "typescript-lsp@claude-plugins-official"
-    ] and
+    (.enabledPlugins == {}) and
     (has("statusLine") | not)
   ' "$settings"
   [ "$status" -eq 0 ]
 
   run jq -e '
-    (.plugins | keys | sort) == [
-      "pyright-lsp@claude-plugins-official",
-      "swift-lsp@claude-plugins-official",
-      "typescript-lsp@claude-plugins-official"
-    ]
+    (.plugins == {})
   ' "$plugins"
   [ "$status" -eq 0 ]
 

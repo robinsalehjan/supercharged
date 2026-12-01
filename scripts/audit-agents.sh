@@ -346,7 +346,9 @@ if [ "$REPO_ONLY" = false ]; then
     fi
 
     claude_plugins_live="$HOME/.claude/plugins/installed_plugins.json"
-    if [ -f "$claude_plugins_live" ] && jq -e --slurpfile desired "$PROJECT_ROOT/claude_config/installed_plugins.json" '
+    if jq -e '.plugins == {}' "$PROJECT_ROOT/claude_config/installed_plugins.json" >/dev/null; then
+        pass "No Claude plugins are tracked"
+    elif [ -f "$claude_plugins_live" ] && jq -e --slurpfile desired "$PROJECT_ROOT/claude_config/installed_plugins.json" '
         . as $live |
         ($desired[0].plugins | to_entries) as $expected |
         all($expected[]; .key as $plugin | .value[0].version as $version |

@@ -90,11 +90,10 @@ PYTEST
   run jq -e '
     .ok == true and
     (.shared.mcp_servers == ["axiom", "cloudflare", "code-review-graph", "firebase-tools", "openaiDeveloperDocs", "openwiki", "playwright"]) and
-    (.native_adapters.claude_plugins | index("swift-lsp@claude-plugins-official")) and
+    (.native_adapters.claude_plugins == []) and
     (.native_adapters.codex_mcp_servers == ["xcode"]) and
     (.shared.apple_mcp_servers == ["xcode"]) and
-    (.native_adapters.codex_plugins == []) and
-    (.native_adapters.claude_plugins | index("firebase@firebase") == null)
+    (.native_adapters.codex_plugins == [])
   ' <<<"$output"
   [ "$status" -eq 0 ]
 }
