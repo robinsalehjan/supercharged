@@ -64,6 +64,8 @@ The repository deliberately keeps inventory in machine-readable sources:
 
 Use `npm run help` for reconciliation commands, `npm run check:agent-tooling` for the composed agent inventory, and `npm run audit:agents -- --repo-only` for deterministic tracked-configuration validation.
 
+The tracked Codex config enables plugins and uses OpenAI’s built-in `openai-curated` catalog. Codex handles catalog discovery at startup. Depending on how you sign in, Codex can show a remote catalog or the `openai-api-curated` variant. Browse available plugins with `codex plugin list`. Individual plugin installs are optional.
+
 The base Homebrew setup installs `ast-grep` for syntax-aware code searches. To add it to an existing machine, run `brew install ast-grep`.
 
 The iOS tools group includes `asccli` (the `asc` command) for App Store Connect automation.

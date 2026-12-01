@@ -93,6 +93,7 @@ PYTEST
     (.native_adapters.claude_plugins == []) and
     (.native_adapters.codex_mcp_servers == ["xcode"]) and
     (.shared.apple_mcp_servers == ["xcode"]) and
+    (.native_adapters.codex_marketplaces == ["openai-curated"]) and
     (.native_adapters.codex_plugins == [])
   ' <<<"$output"
   [ "$status" -eq 0 ]

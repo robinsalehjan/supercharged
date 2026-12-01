@@ -63,6 +63,10 @@ def main() -> int:
         (root / "claude_config/known_marketplaces.json").read_text()
     )
     codex_config = load_toml(root / "codex_config/config.toml")
+    codex_marketplaces = set(codex_config.get("marketplaces", {}))
+    # Codex supplies its curated catalog outside the user-defined marketplace tables.
+    if codex_config.get("features", {}).get("plugins") is True:
+        codex_marketplaces.add("openai-curated")
     codex_specific_skills = skill_names(root / "codex_config/skills", "*/SKILL.md")
     expected_profiles = {"apple.config.toml", "review.config.toml"}
     tracked_profiles = {
@@ -96,7 +100,7 @@ def main() -> int:
         "native_adapters": {
             "claude_marketplaces": sorted(claude_marketplaces),
             "claude_plugins": sorted(claude_plugins),
-            "codex_marketplaces": sorted(codex_config.get("marketplaces", {})),
+            "codex_marketplaces": sorted(codex_marketplaces),
             "codex_mcp_servers": sorted(codex_profile_mcp),
             "codex_plugins": sorted(codex_config.get("plugins", {})),
             "codex_skills": codex_specific_skills,
