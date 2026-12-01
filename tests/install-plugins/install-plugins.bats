@@ -31,7 +31,7 @@ teardown() {
   run env PATH="$MOCK_BIN_DIR:/usr/bin:/bin" "$SCRIPT" --dry-run
 
   [ "$status" -eq 0 ]
-  [[ "$output" == *"Would install plugin"* ]]
+  [[ "$output" == *"Would add marketplace"* ]]
 }
 
 @test "install-plugins.sh --dry-run completes successfully" {
@@ -73,14 +73,13 @@ teardown() {
   [[ "$output" == *"Would add marketplace"* ]]
 }
 
-@test "install-plugins.sh --dry-run lists installed plugins" {
+@test "install-plugins.sh accepts an empty plugin set on first install" {
   mock_claude
 
-  run "$SCRIPT" --dry-run
+  run "$SCRIPT"
   [ "$status" -eq 0 ]
-
-  # Should reference at least one plugin from installed_plugins.json
-  [[ "$output" == *"Would install plugin"* ]]
+  [ ! -e "$TEMP_CLAUDE_PLUGINS/installed_plugins.json" ]
+  ! grep -q '^plugin install ' "$MOCK_BIN_DIR/claude.calls"
 }
 
 @test "install-plugins.sh rejects an unknown flag" {
@@ -94,24 +93,19 @@ teardown() {
 
 @test "install-plugins.sh rejects a live Claude plugin version mismatch" {
   mock_claude
-  local expected_version
-  local drifted_version="0.0.0-test-drift"
-  expected_version=$(jq -r '.plugins["swift-lsp@claude-plugins-official"][0].version' \
-    "$PROJECT_ROOT/claude_config/installed_plugins.json")
-  cp "$PROJECT_ROOT/claude_config/installed_plugins.json" \
-    "$TEMP_CLAUDE_PLUGINS/installed_plugins.json"
-  jq --arg version "$drifted_version" \
-    '.plugins["swift-lsp@claude-plugins-official"][0].version = $version' \
-    "$TEMP_CLAUDE_PLUGINS/installed_plugins.json" \
-    > "$TEMP_CLAUDE_PLUGINS/installed_plugins.json.tmp"
-  mv "$TEMP_CLAUDE_PLUGINS/installed_plugins.json.tmp" \
-    "$TEMP_CLAUDE_PLUGINS/installed_plugins.json"
+  mkdir -p "$TEST_TEMP_DIR/scripts"
+  cp "$SCRIPT" "$PROJECT_ROOT/scripts/utils.sh" "$TEST_TEMP_DIR/scripts/"
+  ln -s "$PROJECT_ROOT/scripts/utils" "$TEST_TEMP_DIR/scripts/utils"
+  echo '{"version":2,"plugins":{"example@test":[{"version":"1.0"}]}}' > "$TEMP_REPO_CONFIG/installed_plugins.json"
+  echo '{"version":2,"plugins":{"example@test":[{"version":"2.0"}]}}' > "$TEMP_CLAUDE_PLUGINS/installed_plugins.json"
 
-  run env CLAUDE_HOME="$TEMP_CLAUDE" "$SCRIPT"
+  run "$TEST_TEMP_DIR/scripts/install-plugins.sh" --dry-run
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Would install plugin: example@test"* ]]
 
+  run "$TEST_TEMP_DIR/scripts/install-plugins.sh"
   [ "$status" -ne 0 ]
-  [[ "$output" == *"Claude plugin version mismatch for swift-lsp@claude-plugins-official"* ]]
-  [[ "$output" == *"expected $expected_version, found $drifted_version"* ]]
+  [[ "$output" == *"Claude plugin version mismatch for example@test (expected 1.0, found 2.0)"* ]]
 }
 
 @test "Firebase skills are excluded from native Claude reconciliation" {

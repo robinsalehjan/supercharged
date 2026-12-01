@@ -1,32 +1,4 @@
 {
   "version": 2,
-  "plugins": {
-    "swift-lsp@claude-plugins-official": [
-      {
-        "scope": "user",
-        "installPath": "$HOME/.claude/plugins/cache/claude-plugins-official/swift-lsp/1.0.0",
-        "version": "1.0.0",
-        "installedAt": "2026-04-30T08:48:06.369Z",
-        "lastUpdated": "2026-04-30T08:48:06.369Z"
-      }
-    ],
-    "typescript-lsp@claude-plugins-official": [
-      {
-        "scope": "user",
-        "installPath": "$HOME/.claude/plugins/cache/claude-plugins-official/typescript-lsp/1.0.0",
-        "version": "1.0.0",
-        "installedAt": "2026-04-30T08:48:06.889Z",
-        "lastUpdated": "2026-04-30T08:48:06.889Z"
-      }
-    ],
-    "pyright-lsp@claude-plugins-official": [
-      {
-        "scope": "user",
-        "installPath": "$HOME/.claude/plugins/cache/claude-plugins-official/pyright-lsp/1.0.0",
-        "version": "1.0.0",
-        "installedAt": "2026-04-30T08:48:03.010Z",
-        "lastUpdated": "2026-04-30T08:48:03.010Z"
-      }
-    ]
-  }
+  "plugins": {}
 }

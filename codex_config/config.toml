@@ -17,6 +17,8 @@ max_bytes = 10000000
 [features]
 shell_snapshot = true
 hooks = true
+# Codex discovers the official curated marketplace when plugins are enabled.
+plugins = true
 memories = false
 
 [permissions.supercharged]

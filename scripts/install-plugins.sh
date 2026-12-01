@@ -127,7 +127,7 @@ else
         fi
     done < <(echo "$PLUGINS_JSON" | jq -r '.plugins | keys[]')
 
-    if [ "$DRY_RUN" = false ]; then
+    if [ "$DRY_RUN" = false ] && jq -e '.plugins != {}' <<< "$PLUGINS_JSON" >/dev/null; then
         LIVE_PLUGINS_FILE="$CLAUDE_HOME/plugins/installed_plugins.json"
         if [ ! -f "$LIVE_PLUGINS_FILE" ]; then
             log_with_level "ERROR" "Claude plugin registry was not created: $LIVE_PLUGINS_FILE"

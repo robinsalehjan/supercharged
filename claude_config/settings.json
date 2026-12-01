@@ -62,11 +62,7 @@
     "claude-sonnet-5",
     "claude-haiku-4-5"
   ],
-  "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
-  },
+  "enabledPlugins": {},
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
       "source": {
