@@ -7,7 +7,9 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
+import textwrap
 
 try:
     from config_toml import load_mcp_servers, load_toml, mcp_servers, normalized_mcp
@@ -18,6 +20,22 @@ except RuntimeError as error:
 
 def skill_names(directory: Path, pattern: str) -> list[str]:
     return sorted(path.parent.name for path in directory.glob(pattern))
+
+
+def print_inventory(label: str, names: list[str]) -> None:
+    if not names:
+        print(f"  {label}: ⚪ None configured")
+        return
+
+    prefix = f"  {label} ({len(names)}): "
+    print(textwrap.fill(
+        ", ".join(names),
+        width=min(100, shutil.get_terminal_size().columns),
+        initial_indent=prefix,
+        subsequent_indent=" " * len(prefix),
+        break_long_words=False,
+        break_on_hyphens=False,
+    ))
 
 
 def main() -> int:
@@ -111,24 +129,30 @@ def main() -> int:
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
     else:
-        print("Shared agent tooling")
-        print(f"  CLIs: {', '.join(report['shared']['cli_tools']) or 'none'}")
-        print(f"  MCPs: {', '.join(report['shared']['mcp_servers']) or 'none'}")
-        print(f"  Apple MCPs (Claude iOS selection / Codex apple profile): {', '.join(claude_apple)}")
-        print(f"  skills: {', '.join(sorted(installed_skills)) or 'none'}")
-        print("Native harness adapters")
-        print(f"  Claude marketplaces: {', '.join(report['native_adapters']['claude_marketplaces']) or 'none'}")
-        print(f"  Claude plugins: {', '.join(report['native_adapters']['claude_plugins']) or 'none'}")
-        print(f"  Codex marketplaces: {', '.join(report['native_adapters']['codex_marketplaces']) or 'none'}")
-        print(f"  Codex MCPs: {', '.join(report['native_adapters']['codex_mcp_servers']) or 'none'}")
-        print(f"  Codex plugins: {', '.join(report['native_adapters']['codex_plugins']) or 'none'}")
-        print(f"  Codex-only skills: {', '.join(codex_specific_skills) or 'none'}")
         if errors:
-            print("Parity errors", file=sys.stderr)
+            print("❌ Agent tooling check failed", file=sys.stderr)
             for error in errors:
-                print(f"  - {error}", file=sys.stderr)
+                print(f"  • {error}", file=sys.stderr)
         else:
-            print("Shared MCP adapters are in sync")
+            print("✅ Shared MCP adapters are in sync")
+
+        shared = report["shared"]
+        print("\n🧰 Shared tooling")
+        print_inventory("CLIs", shared["cli_tools"])
+        print_inventory("MCPs", shared["mcp_servers"])
+        print_inventory("Apple MCPs (Claude iOS / Codex apple profile)", shared["apple_mcp_servers"])
+        print_inventory("Skills", sorted(installed_skills))
+
+        native = report["native_adapters"]
+        print("\n🧩 Claude")
+        print_inventory("Marketplaces", native["claude_marketplaces"])
+        print_inventory("Plugins", native["claude_plugins"])
+
+        print("\n🤖 Codex")
+        print_inventory("Marketplaces", native["codex_marketplaces"])
+        print_inventory("Additional MCPs", native["codex_mcp_servers"])
+        print_inventory("Plugins", native["codex_plugins"])
+        print_inventory("Codex-only skills", native["codex_skills"])
 
     return 0 if not errors else 1
 

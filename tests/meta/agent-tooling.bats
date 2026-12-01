@@ -83,6 +83,15 @@ PYTEST
   [[ "$output" == *"--harness both|claude|codex"* ]]
 }
 
+@test "text report groups the inventory and distinguishes empty categories from errors" {
+  run env COLUMNS=80 "$CHECKER"
+
+  [ "$status" -eq 0 ]
+  [[ "${lines[0]}" == "✅ Shared MCP adapters are in sync" ]]
+  [[ "$output" == *"🧰 Shared tooling"*"CLIs ("*"Skills ("*"🧩 Claude"*"Marketplaces (1): claude-plugins-official"*"🤖 Codex"*"Marketplaces (1): openai-curated"* ]]
+  [[ "$output" == *"Plugins: ⚪ None configured"* ]]
+}
+
 @test "agent tooling parity report describes intentional native differences" {
   run "$CHECKER" --json
 
@@ -108,6 +117,11 @@ PYTEST
   jq '.mcpServers["code-review-graph"].args = ["different"]' \
     "$fixture/.mcp.json" > "$fixture/.mcp.json.tmp"
   mv "$fixture/.mcp.json.tmp" "$fixture/.mcp.json"
+
+  run env SUPERCHARGED_PROJECT_ROOT="$fixture" "$CHECKER"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"❌ Agent tooling check failed"*"Shared MCP configuration differs for: code-review-graph"* ]]
+  [[ "$output" != *"✅"* ]]
 
   run env SUPERCHARGED_PROJECT_ROOT="$fixture" "$CHECKER" --json
 

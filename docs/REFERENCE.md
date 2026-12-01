@@ -62,7 +62,7 @@ The repository deliberately keeps inventory in machine-readable sources:
 | Claude native plugins (none installed by default) | `claude_config/*.json` |
 | MCP servers and profiles | `.mcp.json`, `claude_config/mcp_servers.json` and `codex_config/*.toml` |
 
-Use `npm run help` for reconciliation commands, `npm run check:agent-tooling` for the composed agent inventory, and `npm run audit:agents -- --repo-only` for deterministic tracked-configuration validation.
+Use `npm run help` for reconciliation commands, `npm run check:agent-tooling` for a status summary and inventory grouped by shared tooling, Claude, and Codex, and `npm run audit:agents -- --repo-only` for deterministic tracked-configuration validation.
 
 The tracked Codex config enables plugins and uses OpenAI’s built-in `openai-curated` catalog. Codex handles catalog discovery at startup. Depending on how you sign in, Codex can show a remote catalog or the `openai-api-curated` variant. Browse available plugins with `codex plugin list`. Individual plugin installs are optional.
 
