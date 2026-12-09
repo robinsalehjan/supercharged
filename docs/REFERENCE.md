@@ -56,6 +56,7 @@ The repository deliberately keeps inventory in machine-readable sources:
 | Inventory | Authoritative source |
 | --- | --- |
 | Homebrew formulae, casks, Mac App Store apps, fonts, and VS Code extensions | `build_brewfile` in `scripts/mac.sh` |
+| GitHub CLI stacked-PR extension | `setup_gh_stack` in `scripts/utils/tools.sh` |
 | asdf runtimes | `dot_files/.tool-versions` |
 | Exact-pinned agent tools and compatibility floors | `agent_config/managed_tools.json` |
 | Shared skills CLI catalog | `agent_config/installed_skills.json` |
@@ -67,6 +68,8 @@ Use `npm run help` for reconciliation commands, `npm run check:agent-tooling` fo
 The tracked Codex config enables plugins and uses OpenAI’s built-in `openai-curated` catalog. Codex handles catalog discovery at startup. Depending on how you sign in, Codex can show a remote catalog or the `openai-api-curated` variant. Browse available plugins with `codex plugin list`. Individual plugin installs are optional.
 
 The base Homebrew setup installs `ast-grep` for syntax-aware code searches. To add it to an existing machine, run `brew install ast-grep`.
+
+Setup installs GitHub's [`gh-stack`](https://github.com/github/gh-stack) extension after Homebrew installs `gh`, leaving an existing installation in place. If GitHub authentication is missing, setup prints a retry command and continues. For an existing machine, run `gh auth login --hostname github.com` if needed, then `GH_HOST=github.com gh extension install github/gh-stack`. Use `gh stack --help` to get started and `GH_HOST=github.com gh extension upgrade stack` to update it. An unrelated extension already using the `gh stack` command is preserved with a warning.
 
 The iOS tools group includes `asccli` (the `asc` command) for App Store Connect automation.
 
