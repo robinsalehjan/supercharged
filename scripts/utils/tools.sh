@@ -14,6 +14,41 @@ install_zsh_plugin() {
     fi
 }
 
+# Install GitHub's stacked-PR extension after Homebrew provides gh.
+setup_gh_stack() {
+    if ! command_exists gh; then
+        log_with_level "ERROR" "GitHub CLI (gh) is required to install gh-stack"
+        return 1
+    fi
+
+    local extensions stack_repository
+    extensions=$(GH_HOST=github.com gh extension list) || {
+        log_with_level "ERROR" "Could not list GitHub CLI extensions"
+        return 1
+    }
+    stack_repository=$(printf '%s\n' "$extensions" | awk '$1 == "gh" && $2 == "stack" { print $3 }')
+    if [ "$stack_repository" = "github/gh-stack" ]; then
+        log_with_level "INFO" "gh-stack already installed"
+        return 0
+    fi
+    if [ -n "$stack_repository" ]; then
+        log_with_level "WARN" "The gh stack command belongs to $stack_repository; skipping gh-stack installation"
+        return 0
+    fi
+
+    if ! GH_HOST=github.com gh auth status --hostname github.com >/dev/null 2>&1; then
+        log_with_level "WARN" "Skipping gh-stack: authenticate with gh auth login --hostname github.com, then run GH_HOST=github.com gh extension install github/gh-stack"
+        return 0
+    fi
+
+    log_with_level "INFO" "Installing gh-stack for stacked branches and pull requests..."
+    if ! GH_HOST=github.com gh extension install github/gh-stack; then
+        log_with_level "ERROR" "Failed to install gh-stack; retry with GH_HOST=github.com gh extension install github/gh-stack"
+        return 1
+    fi
+    log_with_level "SUCCESS" "gh-stack installed; run gh stack --help to get started"
+}
+
 # Function to safely install asdf plugins
 install_asdf_plugin() {
     local plugin=$1

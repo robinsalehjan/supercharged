@@ -352,6 +352,8 @@ main() {
 
     echo "$BREWFILE_CONTENT" | brew bundle --file=-
 
+    setup_gh_stack
+
     # Some setups end up with the font cask installed but the .ttf files never
     # copied into ~/Library/Fonts, leaving Nerd Font glyphs broken in tmux.
     # Self-heal that case.
