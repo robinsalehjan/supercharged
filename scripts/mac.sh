@@ -173,6 +173,7 @@ tap \"mobai-app/tap\", trusted: { formula: \"simslim\" }
 brew \"xcodesorg/made/xcodes\"
 brew \"xcode-build-server\"
 brew \"xcbeautify\"
+brew \"xcsift\"
 brew \"swiftlint\"
 brew \"swift-format\"
 brew \"swiftformat\"

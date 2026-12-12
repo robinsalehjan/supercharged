@@ -340,6 +340,7 @@ PYTEST
   [[ "$output" == *'swiftformat'* ]]
   [[ "$output" == *'ios-deploy'* ]]
   [[ "$output" == *'simslim'* ]]
+  [[ "$output" == *'brew "xcsift"'* ]]
   [[ "$output" == *'periphery'* ]]
   [[ "$output" == *'tap "xcodesorg/made", trusted: { formula: "xcodes" }'* ]]
   [[ "$output" == *'tap "mobai-app/tap", trusted: { formula: "simslim" }'* ]]
@@ -364,6 +365,7 @@ PYTEST
   [[ "$output" != *'xcodes'* ]]
   [[ "$output" != *'swiftlint'* ]]
   [[ "$output" != *'simslim'* ]]
+  [[ "$output" != *'brew "xcsift"'* ]]
   [[ "$output" != *'periphery'* ]]
   [[ "$output" != *'xcodebuildmcp'* ]]
 }
