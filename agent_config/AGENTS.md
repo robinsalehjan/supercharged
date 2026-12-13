@@ -25,6 +25,7 @@ Keep tool-specific behavior in the tool-specific config files; keep cross-agent 
 - Clean up completed Worktrunk worktrees with `wt remove` or `wt merge`.
 - Use Playwright CLI or Playwright MCP for browser-based web verification when UI behavior matters.
 - Prefer Apple’s native Xcode MCP tools for Xcode, Swift, simulator, device, build, test, preview, and debugging work when they are configured and available.
+- When running `xcodebuild`, `swift build`, or `swift test` in the shell, pipe combined output through `xcsift` when available. Enable `set -o pipefail` so build and test failures propagate.
 - Use SimSlim for iOS simulator resource trimming and simulator fleet checks when iOS tools are installed.
 - Use OpenAI Docs MCP for current OpenAI API, Codex, model, and platform documentation when available.
 

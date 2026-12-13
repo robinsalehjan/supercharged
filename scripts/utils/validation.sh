@@ -514,6 +514,7 @@ validate_installation() {
             validate_tool "xcodes" "" || ((warned++))
             validate_tool "xcode-build-server" "" || ((warned++))
             validate_tool "xcbeautify" "" || ((warned++))
+            validate_tool "xcsift" "" || ((warned++))
             validate_tool "swiftlint" "" || ((warned++))
             validate_tool "swift-format" "" || ((warned++))
             validate_tool "swiftformat" "" || ((warned++))

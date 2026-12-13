@@ -71,7 +71,12 @@ The base Homebrew setup installs `ast-grep` for syntax-aware code searches. To a
 
 Setup installs GitHub's [`gh-stack`](https://github.com/github/gh-stack) extension after Homebrew installs `gh`, leaving an existing installation in place. If GitHub authentication is missing, setup prints a retry command and continues. For an existing machine, run `gh auth login --hostname github.com` if needed, then `GH_HOST=github.com gh extension install github/gh-stack`. Use `gh stack --help` to get started and `GH_HOST=github.com gh extension upgrade stack` to update it. An unrelated extension already using the `gh stack` command is preserved with a warning.
 
-The iOS tools group includes `asccli` (the `asc` command) for App Store Connect automation.
+The iOS tools group includes `asccli` (the `asc` command) for App Store Connect automation and `xcsift` for parsing Xcode and SwiftPM diagnostics into JSON. On an existing machine, install it with `brew install xcsift`. In zsh, enable `pipefail` so a failed Swift build returns a nonzero status.
+
+```zsh
+set -o pipefail
+swift build 2>&1 | xcsift
+```
 
 Conditional Brewfile groups add iOS, container, cloud, network, and extra application tooling according to the setup preferences above. Dedicated setup helpers reconcile exact-pinned agent tools after the managed runtimes are available. Release archives verify architecture-specific SHA-256 values, and managed-tool reconciliation retires known obsolete MCP installations. Use the dedicated install commands shown by `npm run help`; add `-- --dry-run` to inspect drift.
 
