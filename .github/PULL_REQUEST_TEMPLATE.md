@@ -1,15 +1,16 @@
 ## Summary
 
-<!-- 1–3 bullets describing the change and why. -->
+<!-- What changed and why? Mention any setup, upgrade or rollback steps users need. -->
 
-## Checklist
+## Verification
 
-- [ ] Hooks passed (required — commit blocked otherwise)
-- [ ] `npm run lint` passes (`brew install shellcheck` if missing)
-- [ ] `npm test` passes (BATS); new behavior covered by a test
-- [ ] README.md / AGENTS.md updated if user-facing
-- [ ] Logging uses `log_with_level` (no bare `echo` in scripts)
-- [ ] No hardcoded paths in dotfiles (`$HOME`, not `/Users/<name>/`)
-- [ ] Conventional commit prefix (`feat`, `fix`, `chore`, `docs`, …)
+<!-- Report the results or any gaps. Remove checklist items that do not apply. -->
 
-See [AGENTS.md](../AGENTS.md) and [SECURITY.md](../SECURITY.md) for the full PR checklist and security policy.
+- [ ] Ran `npm run lint` and `npm run scan:secrets`.
+- [ ] For script changes, ran `npm test` and covered new behavior with BATS.
+- [ ] For logging changes, used `log_with_level`.
+- [ ] For dotfile changes, used portable paths such as `$HOME`.
+- [ ] For user-facing changes, updated the README or `docs/REFERENCE.md`.
+
+<!-- Keep credentials, machine-specific details and private paths out of the PR.
+See AGENTS.md for the review checklist and SECURITY.md for private reporting. -->
