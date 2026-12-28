@@ -35,25 +35,14 @@ jobs:
           ${{ runner.os }}-brew-
 
     - name: Install test dependencies
-      run: |
-        set -euo pipefail
-        # Only install what isn't already present on the runner image.
-        # A transient Homebrew/network failure previously turned main red, so
-        # each install gets a bounded retry before the job fails.
-        for pkg in actionlint bats-core jq ripgrep shellcheck; do
-          if brew list --formula --versions "$pkg" >/dev/null 2>&1; then
-            continue
-          fi
-          for attempt in 1 2 3; do
-            if brew install "$pkg"; then
-              continue 2
-            fi
-            echo "brew install $pkg failed (attempt $attempt/3)"
-            sleep $(( attempt * 10 ))
-          done
-          echo "::error::Failed to install $pkg after 3 attempts"
-          exit 1
-        done
+      uses: robinsalehjan/.github/actions/setup-homebrew@5b6d68dfa8f9d98675fbf1b99f54613e24af7678 # v0.6.0
+      with:
+        formulae: |
+          actionlint
+          bats-core
+          jq
+          ripgrep
+          shellcheck
 
     - name: Run shellcheck
       run: npm run lint

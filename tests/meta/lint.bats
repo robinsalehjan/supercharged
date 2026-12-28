@@ -91,7 +91,19 @@ teardown() {
   [[ "$lint_cmd" == *"zsh -n"* ]]
   [[ "$lint_cmd" == *"dot_files/.zshrc"* ]]
   [[ "$lint_cmd" == *"actionlint"* ]]
-  grep -F 'actionlint bats-core' "$PROJECT_ROOT/.github/workflows/test.yml"
+}
+
+@test "CI pins Homebrew setup and requests the test tools" {
+  workflow="$PROJECT_ROOT/.github/workflows/test.yml"
+  grep -Eq '^[[:space:]]+uses: robinsalehjan/\.github/actions/setup-homebrew@[0-9a-f]{40}([[:space:]]+#.*)?$' "$workflow"
+
+  formulae=$(awk '
+    $1 == "-" { brew = list = 0 }
+    $1 == "uses:" && $2 ~ /\/setup-homebrew@/ { brew = 1 }
+    brew && $1 == "formulae:" && $2 == "|" { list = 1; next }
+    list && NF { print $0 }
+  ' "$workflow" | sed 's/^[[:space:]]*//' | LC_ALL=C sort)
+  [ "$formulae" = $'actionlint\nbats-core\njq\nripgrep\nshellcheck' ]
 }
 
 @test ".shellcheckrc is the only ShellCheck suppression source" {
