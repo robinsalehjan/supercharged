@@ -16,11 +16,14 @@ teardown() {
   [ -x "$SCAN_SCRIPT" ]
 }
 
-@test "CI installs ripgrep for secret scan" {
+@test "CI requests ripgrep before running the secret scan" {
   workflow_file="$PROJECT_ROOT/.github/workflows/test.yml"
 
-  [ -f "$workflow_file" ]
-  grep -Eq 'for pkg in .*ripgrep' "$workflow_file"
+  awk '
+    $1 == "ripgrep" { requested = 1 }
+    $1 == "run:" && $2 == "npm" && $3 == "run" && $4 == "scan:secrets" { ready = requested }
+    END { exit !ready }
+  ' "$workflow_file"
 }
 
 @test "scan-secrets.sh passes clean files" {
